@@ -1,0 +1,31 @@
+{
+  "description": "【fynix】开发过程提醒示例。使用前替换两个本机绝对路径，逐条审核。",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch|mcp__cua_repl__js|mcp__.*playwright__browser_.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"REPLACE_PYTHON_EXE\" -I -S -B -X utf8 \"REPLACE_SKILLS_ROOT/scripts/fynix_hooks.py\"",
+            "timeout": 3,
+            "statusMessage": "【fynix】开发提醒"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"REPLACE_PYTHON_EXE\" -I -S -B -X utf8 \"REPLACE_SKILLS_ROOT/scripts/fynix_hooks.py\"",
+            "timeout": 3,
+            "statusMessage": "【fynix】开发提醒"
+          }
+        ]
+      }
+    ]
+  }
+}

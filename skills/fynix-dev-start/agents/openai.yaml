@@ -1,0 +1,4 @@
+interface:
+  display_name: "【fynix】开发开工检查"
+  short_description: "个人定制，改前核对同类实现和反例，安全功能或阶段交付时提醒确认 Daybreak"
+  default_prompt: "用 $fynix-dev-start 从需求动作找一条反例，对照本项目的实现与测试，确定通过条件后再动手，沿用已有授权。"

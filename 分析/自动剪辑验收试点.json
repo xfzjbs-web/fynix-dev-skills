@@ -1,0 +1,433 @@
+{
+  "scope": "自动剪辑工具本机试点，基线 338 个案例，不含后收 ad19d17e。未连接站点。",
+  "categories": {
+    "入口遗漏或流程接错": 30,
+    "状态更新或失效处理遗漏": 58,
+    "取证与报告核对失误": 26,
+    "接口与数据约定不符": 31,
+    "控件初始化与事件时序误判": 53,
+    "业务判断条件或依据不足": 17,
+    "验收脚本或样本设置错误": 48,
+    "布局与操作可达性问题": 44,
+    "凭据与环境隔离不当": 7,
+    "源码写入与发布检查不全": 10,
+    "媒体时序与画面处理偏差": 14
+  },
+  "samples": [
+    {
+      "query": "摄像在传输队列暂停指定文件",
+      "first": "7c4151fe",
+      "expected": "7c4151fe",
+      "area": "queue",
+      "before": "7fc35934"
+    },
+    {
+      "query": "摄像在传输队列取消指定文件",
+      "first": "460c67a0",
+      "expected": "460c67a0",
+      "area": "queue",
+      "before": "460c67a0"
+    },
+    {
+      "query": "原片上传队列暂停指定文件",
+      "first": "7c4151fe",
+      "expected": "7c4151fe",
+      "area": "queue",
+      "before": "f71a2085"
+    },
+    {
+      "query": "原片设置重开两级分类",
+      "first": "490b1f80",
+      "expected": "490b1f80",
+      "area": "cascade",
+      "before": "490b1f80"
+    },
+    {
+      "query": "参考片登记返回修改保留 SKU",
+      "first": "b31e40e6",
+      "expected": "b31e40e6",
+      "area": "cascade",
+      "before": "b31e40e6"
+    },
+    {
+      "query": "混剪弹窗复用原批次设置",
+      "first": "d4dd31bd",
+      "expected": "d4dd31bd",
+      "area": "mix",
+      "before": "d4dd31bd"
+    },
+    {
+      "query": "剪辑在手机看脚本列表的版本和工程列表的状态",
+      "first": "0f1e8ae0",
+      "expected": "0f1e8ae0",
+      "area": "list",
+      "before": "0f1e8ae0"
+    },
+    {
+      "query": "预约日历切换到最后一周",
+      "first": "d1a2f247",
+      "expected": "d1a2f247",
+      "area": "edge",
+      "before": null
+    },
+    {
+      "query": "成片对比的前后镜头跳转",
+      "first": "29c7197a",
+      "expected": "29c7197a",
+      "area": "edge",
+      "before": "29c7197a"
+    }
+  ],
+  "node": "v24.14.0",
+  "python": "3.14.3",
+  "checks": [
+    {
+      "area": "queue",
+      "cases": [
+        "7c4151fe",
+        "460c67a0"
+      ],
+      "per_suite": {
+        "upload_queue": {
+          "tests": 26,
+          "pass": 26,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "live": "未测",
+      "proof": {
+        "case": "queue",
+        "test": "confirmed mixed cancellation does not cancel receipts or unrelated waiting files",
+        "source": "public/js/uploads.js",
+        "sha256": "d1dbde9c879491e2ccd98151043b32983f264673097b0f62138328746977b9cb",
+        "baseline": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "injected": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "restored": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "offlineBrowser": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "area": "cascade",
+      "cases": [
+        "490b1f80",
+        "b31e40e6"
+      ],
+      "per_suite": {
+        "video_catalog": {
+          "tests": 6,
+          "pass": 6,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "mobile_publish": {
+          "tests": 16,
+          "pass": 16,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "live": "未测",
+      "proof": {
+        "case": "cascade",
+        "test": "reopening a two-level path preserves values when defaults are asynchronous",
+        "source": "public/js/video_catalog.js",
+        "sha256": "a7335905e4a55b695d81a2eb57cdf170752cbd437183e80c7e8a1655fe2fb7b3",
+        "baseline": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "injected": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "restored": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "area": "mix",
+      "cases": [
+        "d4dd31bd"
+      ],
+      "per_suite": {
+        "mix_history": {
+          "tests": 11,
+          "pass": 11,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "live": "未测",
+      "proof": {
+        "case": "mix",
+        "test": "opening and reusing a grid previews once with the original choices still applied",
+        "source": "public/js/batches.js",
+        "sha256": "d010c39fdf5069865f6443b4d0d69c2147ffa13b065032d8583498b4d90fc607",
+        "baseline": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "injected": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "restored": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    {
+      "area": "list",
+      "cases": [
+        "0f1e8ae0"
+      ],
+      "per_suite": {
+        "edit_list_labels": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "live": "未测",
+      "proof": {
+        "case": "list",
+        "test": "the script card uses the native number slot without replacing product or SKU",
+        "source": "fynix_studio/doctype/fynix_script/fynix_script_list.js",
+        "sha256": "4bea6783ab0ba044f37d0f041bc2b7504f09c86c9248ea96b2d8842aafdd702d",
+        "baseline": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "injected": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "restored": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "offlineBrowser": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "area": "edge",
+      "cases": [
+        "d1a2f247",
+        "29c7197a"
+      ],
+      "per_suite": {
+        "booking_ui": {
+          "tests": 10,
+          "pass": 10,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "review_timing": {
+          "tests": 9,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "live": "未测",
+      "proof": {
+        "case": "edge",
+        "test": "calendar end suppresses invalid weekdays and week navigation",
+        "source": "public/js/bookings.js",
+        "sha256": "7aafc936dbd1133492e96564dfdd416b0f2f634c6cd2bdf892b9fed2991a852a",
+        "baseline": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "injected": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "restored": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    }
+  ],
+  "eventReplay": [
+    {
+      "case": "490b1f80",
+      "area": "cascade",
+      "phases": [
+        "修改",
+        "验收前",
+        "汇报前",
+        "交付前"
+      ],
+      "duplicate": "静默",
+      "sibling": "无试点提示"
+    },
+    {
+      "case": "d4dd31bd",
+      "area": "mix",
+      "phases": [
+        "修改",
+        "验收前",
+        "汇报前",
+        "交付前"
+      ],
+      "duplicate": "静默",
+      "sibling": "无试点提示"
+    },
+    {
+      "case": "29c7197a",
+      "area": "edge",
+      "phases": [
+        "修改",
+        "验收前",
+        "汇报前",
+        "交付前"
+      ],
+      "duplicate": "静默",
+      "sibling": "无试点提示"
+    },
+    {
+      "case": "d1a2f247",
+      "area": "edge",
+      "phases": [
+        "修改",
+        "验收前",
+        "汇报前",
+        "交付前"
+      ],
+      "duplicate": "静默",
+      "sibling": "无试点提示"
+    },
+    {
+      "case": "7c4151fe",
+      "area": "queue",
+      "phases": [
+        "编写验收",
+        "验收前",
+        "汇报前",
+        "交付前"
+      ],
+      "duplicate": "静默",
+      "sibling": "无试点提示"
+    },
+    {
+      "case": "0f1e8ae0",
+      "area": "list",
+      "phases": [
+        "修改",
+        "验收前",
+        "汇报前",
+        "交付前"
+      ],
+      "duplicate": "静默",
+      "sibling": "无试点提示"
+    }
+  ],
+  "trialInterruptions": [
+    "首次 prove 的 edge 组在 C 盘临时空间不足时中止，未判成功。副本改放 D 盘，重跑五组。",
+    "首次全量两条提醒过长，另有一处混合队列词序冲突。去重复标题并补含取消的检索条件，原断言保留。"
+  ]
+}
